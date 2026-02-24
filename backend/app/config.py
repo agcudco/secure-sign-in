@@ -1,7 +1,11 @@
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 
-load_dotenv()
+# Cargar .env desde la raíz del backend
+backend_root = Path(__file__).parent.parent
+env_file = backend_root / ".env"
+load_dotenv(dotenv_path=env_file)
 
 # JWT Configuration
 SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-here-change-this-in-production")
